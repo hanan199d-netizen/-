@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جواز السفر التفاعلي: صناع المستقبل حول العالم</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js for cheerful sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-cairo {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        /* Floating clouds & plane animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes flyAcross {
+            0% { transform: translateX(110vw) translateY(10px) rotate(-10deg); }
+            50% { transform: translateX(0vw) translateY(-15px) rotate(-5deg); }
+            100% { transform: translateX(-110vw) translateY(5px) rotate(-10deg); }
+        }
+        @keyframes stampBounce {
+            0% { transform: scale(3) rotate(-25deg); opacity: 0; }
+            60% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+            80% { transform: scale(1.05) rotate(-12deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 5s ease-in-out 1.5s infinite; }
+        .animate-plane { animation: flyAcross 22s linear infinite; }
+        .stamp-animated { animation: stampBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .pop-in { animation: popIn 0.4s ease-out forwards; }
+
+        /* Passport Cover Texture */
+        .passport-cover {
+            background: linear-gradient(145deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 100%);
+            box-shadow: 0 20px 40px -10px rgba(30, 58, 138, 0.5), inset 0 0 0 4px rgba(251, 191, 36, 0.3);
+            position: relative;
+        }
+        .passport-cover::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed rgba(251, 191, 36, 0.6);
+            border-radius: 1.25rem;
+            pointer-events: none;
+        }
+
+        /* Gold Foil Text Effect */
+        .gold-text {
+            background: linear-gradient(to bottom, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Passport Paper Page Texture */
+        .passport-page {
+            background-color: #fffdf7;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Stamp visual style */
+        .stamp-badge {
+            border: 4px dashed currentColor;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 3px currentColor;
+            transform: rotate(-12deg);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+
+        /* Print styles for Certificate */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 20px;
+                background: white !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                z-index: 9999;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 relative selection:bg-amber-200 selection:text-blue-900">
+
+    <!-- Background Decorations (Clouds, Balloons, Flying Plane) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print">
+        <div class="absolute top-12 text-5xl opacity-40 animate-plane">✈️</div>
+        <div class="absolute top-20 right-10 text-6xl opacity-30 animate-float">☁️</div>
+        <div class="absolute top-40 left-12 text-5xl opacity-30 animate-float-delayed">☁️</div>
+        <div class="absolute bottom-24 right-16 text-5xl opacity-40 animate-float">🎈</div>
+        <div class="absolute bottom-32 left-10 text-5xl opacity-40 animate-float-delayed">🌟</div>
+        <div class="absolute top-1/2 left-1/4 text-3xl opacity-20 animate-float">✨</div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-blue-100 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showView('cover')">
+                <span class="text-3xl">🌍</span>
+                <div>
+                    <h1 class="font-cairo font-extrabold text-sm sm:text-lg text-blue-900 leading-tight">صناع المستقبل حول العالم</h1>
+                    <p class="text-[11px] sm:text-xs text-amber-600 font-bold">بإشراف المعلمة: حنان العنزي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Progress Pill -->
+                <div class="hidden sm:flex items-center gap-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-full">
+                    <span class="text-sm font-bold text-blue-800">الأختام: <span id="header-stamp-count">0</span>/8</span>
+                    <div class="w-16 h-2.5 bg-blue-200 rounded-full overflow-hidden">
+                        <div id="header-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-green-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Teacher Panel Button -->
+                <button onclick="openTeacherModal()" class="flex items-center gap-1.5 bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-2 rounded-xl transition-transform active:scale-95 text-xs sm:text-sm border border-purple-200 shadow-sm" title="لوحة المعلمة">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span class="hidden sm:inline">لوحة المعلمة</span>
+                </button>
+
+                <!-- Certificate Button -->
+                <button onclick="openCertificateModal()" id="cert-nav-btn" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-3 py-2 rounded-xl transition-transform active:scale-95 text-xs sm:text-sm shadow-sm">
+                    <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span class="hidden sm:inline">الشهادة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- VIEW 1: PASSPORT COVER -->
+        <section id="view-cover" class="pop-in">
+            <div class="passport-cover rounded-[2rem] p-8 sm:p-12 text-center text-white max-w-lg mx-auto shadow-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-amber-300/40 px-4 py-1.5 rounded-full mb-6">
+                    <span class="text-amber-300 text-sm font-bold">وحدة حول العالم ✈️</span>
+                </div>
+
+                <h2 class="font-cairo font-black text-3xl sm:text-4xl gold-text mb-3 leading-snug">
+                    جواز السفر التفاعلي
+                </h2>
+                <p class="text-xl sm:text-2xl font-bold text-blue-100 mb-8">
+                    صناع المستقبل حول العالم
+                </p>
+
+                <!-- Emblem -->
+                <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-8 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-600 p-1.5 shadow-xl animate-float">
+                    <div class="w-full h-full rounded-full bg-blue-900 flex flex-col items-center justify-center border-2 border-amber-200/50">
+                        <span class="text-6xl sm:text-7xl">🌐</span>
+                        <span class="text-[10px] font-bold text-amber-300 tracking-widest mt-1">FUTURE MAKERS</span>
+                    </div>
+                </div>
+
+                <p class="text-blue-100 text-sm sm:text-base mb-8 font-medium leading-relaxed">
+                    مرحباً أيها البطل الصغير! استعد لرحلة ممتعة حول 8 دول رائعة.<br>اجمع الأختام وأرسل مشاركاتك لمعلمتك!
+                </p>
+
+                <button onclick="showView('profile')" class="w-full bg-gradient-to-l from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-blue-950 font-cairo font-black text-lg sm:text-xl py-4 px-8 rounded-2xl shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center justify-center gap-3">
+                    <span>افتح جواز السفر</span>
+                    <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+                </button>
+
+                <div class="mt-8 pt-4 border-t border-white/15">
+                    <p class="text-amber-200/90 text-xs sm:text-sm font-bold">
+                        جميع الحقوق محفوظة للمعلمة حنان العنزي © 2026
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: CHILD PROFILE & DASHBOARD -->
+        <section id="view-profile" class="hidden pop-in">
+            <div class="passport-page rounded-[2rem] border-4 border-blue-200 p-6 sm:p-8">
+                <!-- Header -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-dashed border-blue-200 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">صفحة البيانات الرسمية</span>
+                        <h2 class="font-cairo font-black text-2xl sm:text-3xl text-blue-900 mt-1">بطاقة المسافر الصغير 🧒</h2>
+                    </div>
+                    <div class="text-left bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl">
+                        <p class="text-[11px] text-amber-700 font-bold">رقم جواز السفر</p>
+                        <p id="passport-number-display" class="font-mono font-black text-lg text-amber-900 tracking-wider">FM-2026-000</p>
+                    </div>
+                </div>
+
+                <!-- Child Info Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Photo / Avatar Box -->
+                    <div class="flex flex-col items-center">
+                        <div class="relative w-36 h-40 rounded-2xl border-4 border-amber-400 bg-blue-50 overflow-hidden shadow-md flex items-center justify-center mb-3 group">
+                            <img id="child-photo-preview" src="" alt="صورة الطفل" class="w-full h-full object-cover hidden">
+                            <div id="child-avatar-preview" class="text-7xl select-none">👦</div>
+                            <label for="child-photo-upload" class="absolute inset-0 bg-blue-900/50 text-white flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-xs font-bold">
+                                <i data-lucide="camera" class="w-6 h-6 mb-1"></i>
+                                <span>رفع صورة</span>
+                            </label>
+                            <input type="file" id="child-photo-upload" accept="image/*" class="hidden" onchange="handleChildPhotoUpload(event)">
+                        </div>
+
+                        <label for="child-photo-upload" class="text-xs font-bold text-blue-700 bg-blue-100 hover:bg-blue-200 px-3 py-1.5 rounded-full cursor-pointer transition mb-2">
+                            📸 اختر صورة من جهازك
+                        </label>
+
+                        <!-- Quick Avatar Picker -->
+                        <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-full">
+                            <button onclick="selectAvatar('👦')" class="w-8 h-8 rounded-full hover:bg-white text-lg transition" title="ولد">👦</button>
+                            <button onclick="selectAvatar('👧')" class="w-8 h-8 rounded-full hover:bg-white text-lg transition" title="بنت">👧</button>
+                            <button onclick="selectAvatar('🧑‍🚀')" class="w-8 h-8 rounded-full hover:bg-white text-lg transition" title="رائد فضاء">🧑‍🚀</button>
+                            <button onclick="selectAvatar('🦸')" class="w-8 h-8 rounded-full hover:bg-white text-lg transition" title="بطل">🦸</button>
+                            <button onclick="selectAvatar('🧚')" class="w-8 h-8 rounded-full hover:bg-white text-lg transition" title="أميرة">🧚</button>
+                        </div>
+                    </div>
+
+                    <!-- Form Inputs & Progress -->
+                    <div class="md:col-span-2 flex flex-col justify-between gap-4">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-blue-900 mb-1.5">اسم المسافر البطل / البطلة:</label>
+                                <input type="text" id="child-name-input" oninput="saveChildData()" placeholder="اكتب اسمك هنا يا بطل..." class="w-full px-4 py-3 rounded-2xl border-2 border-blue-200 focus:border-amber-400 focus:ring-4 focus:ring-amber-100 outline-none font-bold text-lg text-blue-950 bg-white transition">
+                            </div>
+
+                            <!-- Progress Card -->
+                            <div class="bg-gradient-to-l from-blue-50 to-indigo-50 border-2 border-blue-100 rounded-2xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-blue-900 text-sm sm:text-base">تقدمك في الرحلة حول العالم 🗺️</span>
+                                    <span id="profile-progress-text" class="font-black text-blue-700 bg-white px-3 py-1 rounded-full text-sm shadow-sm">0 من 8 دول</span>
+                                </div>
+                                <div class="w-full h-4 bg-blue-200/70 rounded-full overflow-hidden p-0.5">
+                                    <div id="profile-progress-bar" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-orange-400 to-green-500 transition-all duration-700" style="width: 0%"></div>
+                                </div>
+                                <p id="progress-motivation" class="text-xs font-bold text-indigo-700 mt-2">هيا نبدأ أول مغامرة! اختر دولة من القائمة بالأسفل 🚀</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="openCertificateModal()" id="profile-cert-btn" class="flex-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold py-3 px-4 rounded-2xl shadow-md transition active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                                <span>عرض شهادة المسافر الصغير</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countries Grid Title -->
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-cairo font-black text-xl text-blue-900 flex items-center gap-2">
+                        <span>اختر محطتك القادمة</span>
+                        <span class="text-2xl">✈️</span>
+                    </h3>
+                    <span class="text-xs font-bold text-slate-500">اضغط على أي دولة لفتح صفحتها</span>
+                </div>
+
+                <!-- 8 Countries Cards Grid -->
+                <div id="countries-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: INDIVIDUAL COUNTRY PAGE -->
+        <section id="view-country" class="hidden pop-in">
+            <div class="passport-page rounded-[2rem] border-4 border-amber-300 overflow-hidden shadow-xl">
+                <!-- Country Hero Header -->
+                <div id="country-header-bg" class="p-6 sm:p-8 text-white relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <button onclick="showView('profile')" class="bg-white/25 hover:bg-white/40 backdrop-blur-sm text-white font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5 text-sm">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <span>عودة للخريطة</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="navigateCountry(-1)" class="bg-white/25 hover:bg-white/40 p-2 rounded-xl transition" title="الدولة السابقة">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="navigateCountry(1)" class="bg-white/25 hover:bg-white/40 p-2 rounded-xl transition" title="الدولة التالية">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-right">
+                        <div id="country-flag" class="text-7xl sm:text-8xl drop-shadow-lg animate-float">🇸🇦</div>
+                        <div>
+                            <span id="country-badge" class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-1">المحطة 1 من 8</span>
+                            <h2 id="country-name" class="font-cairo font-black text-3xl sm:text-4xl drop-shadow">المملكة العربية السعودية</h2>
+                            <p id="country-capital" class="text-white/90 font-bold text-sm sm:text-base mt-1">العاصمة: الرياض</p>
+                        </div>
+                    </div>
+
+                    <!-- STAMP OVERLAY (Shown when stamped) -->
+                    <div id="country-stamp-overlay" class="hidden absolute top-4 left-4 sm:top-6 sm:left-6 w-28 h-28 sm:w-32 sm:h-32 stamp-badge flex flex-col items-center justify-center p-2 text-center select-none pointer-events-none z-20">
+                        <span id="stamp-icon" class="text-3xl sm:text-4xl">✅</span>
+                        <span class="font-cairo font-black text-[11px] sm:text-xs leading-tight mt-0.5">تمت الزيارة</span>
+                        <span id="stamp-country-short" class="font-bold text-[10px]">السعودية</span>
+                        <span id="stamp-date" class="text-[9px] font-mono opacity-80">2026/12/19</span>
+                    </div>
+                </div>
+
+                <!-- Country Content Body -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Fun Fact Card -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="text-3xl">💡</span>
+                        <div>
+                            <h3 class="font-cairo font-extrabold text-amber-900 text-sm sm:text-base">معلومة ممتعة للأطفال:</h3>
+                            <p id="country-fact" class="text-amber-950 font-medium text-sm sm:text-base leading-relaxed mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- Landmarks Cards -->
+                    <div>
+                        <h3 class="font-cairo font-extrabold text-blue-900 text-lg mb-3 flex items-center gap-2">
+                            <span>أشهر المعالم والرموز</span>
+                            <span class="text-xl">📸</span>
+                        </h3>
+                        <div id="country-landmarks" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Participation & Stamp Form -->
+                    <div class="bg-gradient-to-br from-blue-50 via-white to-purple-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-6 shadow-inner">
+                        <h3 class="font-cairo font-black text-xl text-blue-900 mb-1 flex items-center gap-2">
+                            <span>أضف مشاركتك أيها البطل!</span>
+                            <span class="text-2xl">✍️</span>
+                        </h3>
+                        <p class="text-sm text-slate-600 font-medium mb-4">اكتب جملة عما تعلمته عن هذه الدولة أو أرفق صورة رسمتك لتحصل على الختم!</p>
+
+                        <textarea id="participation-text" rows="3" placeholder="مثال: تعلمت أن المملكة العربية السعودية فيها الكعبة المشرفة وبرج المملكة الجميل..." class="w-full p-4 rounded-2xl border-2 border-blue-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none font-medium text-slate-800 bg-white transition mb-4"></textarea>
+
+                        <!-- Optional Drawing / Photo Upload -->
+                        <div class="flex flex-wrap items-center gap-4 mb-5">
+                            <label for="drawing-upload" class="cursor-pointer bg-white hover:bg-blue-50 border-2 border-dashed border-blue-300 text-blue-800 font-bold px-4 py-2.5 rounded-2xl transition flex items-center gap-2 text-sm">
+                                <i data-lucide="image-plus" class="w-5 h-5 text-blue-600"></i>
+                                <span>إرفاق صورة رسمة / مشاركة (اختياري)</span>
+                            </label>
+                            <input type="file" id="drawing-upload" accept="image/*" class="hidden" onchange="handleDrawingUpload(event)">
+                            <div id="drawing-preview-container" class="hidden relative">
+                                <img id="drawing-preview-img" src="" class="h-16 w-16 object-cover rounded-xl border-2 border-amber-400 shadow">
+                                <button onclick="clearDrawing()" class="absolute -top-2 -left-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold shadow">×</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Stamp Action Button -->
+                        <button onclick="stampCurrentCountry()" class="w-full bg-gradient-to-l from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-cairo font-black text-lg sm:text-xl py-4 px-6 rounded-2xl shadow-lg transform transition hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3">
+                            <span>احصل على الختم وأرسل للمعلمة ✈️</span>
+                        </button>
+
+                        <!-- Send to Teacher Actions (Shown after stamping) -->
+                        <div id="send-actions-box" class="hidden mt-5 pt-5 border-t-2 border-dashed border-blue-200 pop-in">
+                            <p class="text-sm font-bold text-green-800 bg-green-100 px-4 py-2 rounded-xl mb-3 text-center">
+                                🎉 رائع يا بطل! تم حفظ مشاركتك وختم جوازك بنجاح! أرسلها الآن للمعلمة حنان العنزي:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="sendViaWhatsApp()" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>إرسال عبر واتساب للمعلمة</span>
+                                </button>
+                                <button onclick="copyParticipationMessage()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-2xl shadow transition flex items-center justify-center gap-2">
+                                    <i data-lucide="copy" class="w-5 h-5"></i>
+                                    <span>نسخ الرسالة الجاهزة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="relative z-10 text-center py-6 px-4 text-slate-600 no-print">
+        <p class="font-bold text-sm text-blue-900">جميع الحقوق محفوظة للمعلمة حنان العنزي © 2026</p>
+        <p class="text-xs text-slate-500 mt-1">جواز السفر التفاعلي - صناع المستقبل حول العالم</p>
+    </footer>
+
+    <!-- Toast Notification Box (No alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2 transition-all">
+        <span id="toast-icon">✨</span>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- MODAL: Teacher Dashboard -->
+    <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl pop-in">
+            <div class="bg-gradient-to-l from-purple-700 to-indigo-700 p-5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                    <div>
+                        <h3 class="font-cairo font-black text-xl">لوحة المعلمة حنان العنزي</h3>
+                        <p class="text-xs text-purple-200">عرض المشاركات وضبط رقم الواتساب</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('teacher-modal')" class="bg-white/20 hover:bg-white/30 p-2 rounded-xl transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5 flex-1">
+                <!-- WhatsApp Number Setting -->
+                <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                    <label class="block text-sm font-bold text-purple-900 mb-2">رقم واتساب المعلمة (مع رمز الدولة، مثال: 966501234567):</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="teacher-phone-input" placeholder="9665XXXXXXXX" class="flex-1 px-4 py-2 rounded-xl border border-purple-300 outline-none font-mono text-left" dir="ltr">
+                        <button onclick="saveTeacherPhone()" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-5 py-2 rounded-xl transition">حفظ</button>
+                    </div>
+                </div>
+
+                <!-- Saved Participations List -->
+                <div>
+                    <h4 class="font-cairo font-extrabold text-slate-800 mb-3 flex items-center justify-between">
+                        <span>المشاركات المسجلة على هذا الجهاز:</span>
+                        <span id="teacher-count-badge" class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">0 مشاركة</span>
+                    </h4>
+                    <div id="teacher-submissions-list" class="space-y-3">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Certificate of Achievement -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-3xl w-full p-2 sm:p-4 shadow-2xl pop-in my-auto">
+            <!-- Printable Certificate Area -->
+            <div id="certificate-printable" class="border-[10px] border-double border-amber-500 rounded-[1.5rem] bg-gradient-to-br from-amber-50 via-white to-blue-50 p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="text-5xl mb-2">🏆</div>
+                <h2 class="font-cairo font-black text-2xl sm:text-4xl text-blue-900 mb-2">شهادة المسافر الصغير</h2>
+                <p class="text-amber-700 font-bold text-sm sm:text-base mb-6">مبادرة: جواز السفر التفاعلي - صناع المستقبل حول العالم</p>
+
+                <p class="text-slate-700 font-medium text-base sm:text-lg mb-4">تشهد المعلمة بأن البطل / البطلة المبدعـ/ـة:</p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <div class="w-20 h-20 rounded-full border-4 border-amber-400 bg-white overflow-hidden flex items-center justify-center shadow">
+                        <img id="cert-photo" src="" class="w-full h-full object-cover hidden">
+                        <span id="cert-avatar" class="text-4xl">👦</span>
+                    </div>
+                    <div id="cert-child-name" class="font-cairo font-black text-2xl sm:text-3xl text-blue-950 border-b-4 border-amber-400 pb-1 px-6">
+                        اسم الطفل
+                    </div>
+                </div>
+
+                <p class="text-slate-700 font-bold text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
+                    قد أتم رحلته الشيقة حول العالم بنجاح وجمع <span id="cert-stamp-count" class="text-green-700 font-black">0</span> من أصل 8 أختام دولية، وشاركنا بمعلوماته وإبداعاته الرائعة!
+                </p>
+
+                <!-- Mini Stamps Row -->
+                <div id="cert-stamps-row" class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                    <!-- Flags filled by JS -->
+                </div>
+
+                <div class="flex items-center justify-around pt-4 border-t-2 border-dashed border-amber-300">
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold">التاريخ</p>
+                        <p id="cert-date" class="font-bold text-blue-900">2026/12/19</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold">توقيع المعلمة</p>
+                        <p class="font-cairo font-black text-lg text-purple-800">المعلمة حنان العنزي</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Buttons (Hidden in Print) -->
+            <div class="flex flex-wrap items-center justify-center gap-3 p-4 no-print">
+                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl shadow flex items-center gap-2">
+                    <i data-lucide="printer" class="w-5 h-5"></i>
+                    <span>طباعة الشهادة</span>
+                </button>
+                <button onclick="closeModal('certificate-modal')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-2.5 rounded-xl">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 8 Countries Data
+        const COUNTRIES = [
+            {
+                id: 'sa',
+                name: 'المملكة العربية السعودية',
+                shortName: 'السعودية',
+                capital: 'الرياض',
+                flag: '🇸🇦',
+                colorClass: 'bg-gradient-to-l from-green-700 to-emerald-600',
+                stampColor: '#047857',
+                fact: 'تحتضن المملكة العربية السعودية المسجد الحرام والكعبة المشرفة، كما تضم أكبر صحراء رملية متواصلة في العالم وهي الربع الخالي!',
+                landmarks: [
+                    { icon: '🕋', title: 'الكعبة المشرفة', desc: 'قبلة المسلمين في مكة المكرمة' },
+                    { icon: '🏙️', title: 'برج المملكة وبوليفارد', desc: 'معالم عصرية مبهرة في الرياض' },
+                    { icon: '🐪', title: 'الصحراء والجمال', desc: 'رمال ذهبية وتراث عريق' }
+                ]
+            },
+            {
+                id: 'eg',
+                name: 'جمهورية مصر العربية',
+                shortName: 'مصر',
+                capital: 'القاهرة',
+                flag: '🇪🇬',
+                colorClass: 'bg-gradient-to-l from-amber-600 to-orange-500',
+                stampColor: '#d97706',
+                fact: 'بُنيت الأهرامات في مصر قبل أكثر من 4500 عام وهي من عجائب الدنيا القديمة التي ما زالت صامدة حتى اليوم!',
+                landmarks: [
+                    { icon: '🔺', title: 'الأهرامات', desc: 'بناها الفراعنة القدماء' },
+                    { icon: '🦁', title: 'أبو الهول', desc: 'تمثال عملاق يحرس الأهرامات' },
+                    { icon: '🌊', title: 'نهر النيل', desc: 'أطول نهر في العالم' }
+                ]
+            },
+            {
+                id: 'jp',
+                name: 'اليابان',
+                shortName: 'اليابان',
+                capital: 'طوكيو',
+                flag: '🇯🇵',
+                colorClass: 'bg-gradient-to-l from-rose-500 to-pink-500',
+                stampColor: '#e11d48',
+                fact: 'تُعرف اليابان باسم "أرض الشمس المشرقة"، وتشتهر بأسرع القطارات في العالم وتفتح أزهار الساكورا الوردية الجميلة!',
+                landmarks: [
+                    { icon: '🗻', title: 'جبل فوجي', desc: 'جبل بركاني مغطى بالثلج' },
+                    { icon: '🌸', title: 'أزهار الساكورا', desc: 'أزهار الكرز الوردية الساحرة' },
+                    { icon: '🚄', title: 'القطار السريع', desc: 'يسافر بسرعة فائقة جداً' }
+                ]
+            },
+            {
+                id: 'au',
+                name: 'أستراليا',
+                shortName: 'أستراليا',
+                capital: 'كانبرا',
+                flag: '🇦🇺',
+                colorClass: 'bg-gradient-to-l from-sky-600 to-cyan-500',
+                stampColor: '#0284c7',
+                fact: 'يوجد في أستراليا حيوان الكنغر الذي يحمل صغيره في جيب على بطنه، ويقفز لمسافات طويلة جداً!',
+                landmarks: [
+                    { icon: '🦘', title: 'الكنغر', desc: 'حيوان قافز مميز يحمل صغاره' },
+                    { icon: '🐨', title: 'الكوالا', desc: 'حيوان لطيف يحب أشجار الأوكالبتوس' },
+                    { icon: '🏛️', title: 'دار أوبرا سيدني', desc: 'مبنى شهير يشبه أشرعة السفن' }
+                ]
+            },
+            {
+                id: 'it',
+                name: 'إيطاليا',
+                shortName: 'إيطاليا',
+                capital: 'روما',
+                flag: '🇮🇹',
+                colorClass: 'bg-gradient-to-l from-emerald-600 to-red-500',
+                stampColor: '#dc2626',
+                fact: 'خريطة إيطاليا تشبه شكل الحذاء الطويل! وهي البلد الذي اخترع البيتزا اللذيذة والآيس كريم (الجيلاتو).',
+                landmarks: [
+                    { icon: '🗼', title: 'برج بيزا المائل', desc: 'برج شهير يميل قليلاً ولا يسقط!' },
+                    { icon: '🍕', title: 'البيتزا الإيطالية', desc: 'أشهى طعام يحبه الأطفال' },
+                    { icon: '🛶', title: 'الجندول في البندقية', desc: 'قوارب تجوب القنوات المائية' }
+                ]
+            },
+            {
+                id: 'ca',
+                name: 'كندا',
+                shortName: 'كندا',
+                capital: 'أوتاوا',
+                flag: '🇨🇦',
+                colorClass: 'bg-gradient-to-l from-red-600 to-rose-600',
+                stampColor: '#b91c1c',
+                fact: 'كندا هي ثاني أكبر دولة في العالم من حيث المساحة، وتضم أكثر من نصف بحيرات العالم العذبة!',
+                landmarks: [
+                    { icon: '🍁', title: 'ورقة القيقب', desc: 'شعار العلم الكندي الشهير' },
+                    { icon: '🐻‍❄️', title: 'الدب القطبي', desc: 'يعيش في المناطق الثلجية الباردة' },
+                    { icon: '💦', title: 'شلالات نياجرا', desc: 'شلالات مائية ضخمة ومذهلة' }
+                ]
+            },
+            {
+                id: 'fr',
+                name: 'فرنسا',
+                shortName: 'فرنسا',
+                capital: 'باريس',
+                flag: '🇫🇷',
+                colorClass: 'bg-gradient-to-l from-blue-600 to-indigo-600',
+                stampColor: '#2563eb',
+                fact: 'برج إيفل في باريس يصبح أطول ببضعة سنتيمترات في فصل الصيف لأن الحديد يتمدد بالحرارة!',
+                landmarks: [
+                    { icon: '🗼', title: 'برج إيفل', desc: 'رمز مدينة باريس الشهير' },
+                    { icon: '🥐', title: 'الكرواسون', desc: 'مخبوزات فرنسية شهية ومقرمشة' },
+                    { icon: '🖼️', title: 'متحف اللوفر', desc: 'أكبر متحف فني في العالم' }
+                ]
+            },
+            {
+                id: 'br',
+                name: 'البرازيل',
+                shortName: 'البرازيل',
+                capital: 'برازيليا',
+                flag: '🇧🇷',
+                colorClass: 'bg-gradient-to-l from-green-600 to-yellow-500',
+                stampColor: '#16a34a',
+                fact: 'غابات الأمازون في البرازيل هي أكبر غابة مطيرة في العالم وتنتج نسبة كبيرة من الأكسجين الذي نتنفسه!',
+                landmarks: [
+                    { icon: '🌳', title: 'غابات الأمازون', desc: 'موطن لآلاف الحيوانات والطيور' },
+                    { icon: '⚽', title: 'كرة القدم', desc: 'البرازيل بطلة العالم 5 مرات' },
+                    { icon: '🦜', title: 'طائر الطوقان', desc: 'طائر ملون بمنقار طويل جميل' }
+                ]
+            }
+        ];
+
+        // App State (Saved in localStorage)
+        const STORAGE_KEY = 'future_makers_passport_v1';
+        let appState = {
+            childName: '',
+            avatar: '👦',
+            photo: '', // dataURL
+            passportNumber: 'FM-2026-' + Math.floor(100 + Math.random() * 900),
+            teacherPhone: '',
+            stamps: {} // { sa: { stamped: true, text: '', drawing: '', date: '' } }
+        };
+
+        let currentCountryId = null;
+        let tempDrawingDataUrl = '';
+
+        // Initialize App
+        function initApp() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                } catch (e) { console.error(e); }
+            }
+
+            // Populate Profile Inputs
+            document.getElementById('child-name-input').value = appState.childName || '';
+            document.getElementById('passport-number-display').textContent = appState.passportNumber;
+            document.getElementById('teacher-phone-input').value = appState.teacherPhone || '';
+            updateAvatarOrPhotoUI();
+            updateProgressUI();
+            renderCountriesGrid();
+            lucide.createIcons();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                showToast('مساحة التخزين ممتلئة قليلاً، قد لا تُحفظ الصور الكبيرة.', '⚠️');
+            }
+        }
+
+        // View Navigation
+        function showView(viewId) {
+            ['view-cover', 'view-profile', 'view-country'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (viewId === 'profile') {
+                renderCountriesGrid();
+                updateProgressUI();
+            }
+            lucide.createIcons();
+        }
+
+        // Child Data Management
+        function saveChildData() {
+            appState.childName = document.getElementById('child-name-input').value;
+            saveState();
+        }
+
+        function selectAvatar(emoji) {
+            appState.avatar = emoji;
+            appState.photo = '';
+            updateAvatarOrPhotoUI();
+            saveState();
+            playClickSound();
+        }
+
+        function handleChildPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.photo = e.target.result;
+                updateAvatarOrPhotoUI();
+                saveState();
+                showToast('تم حفظ صورتك الجميلة في جواز السفر!', '📸');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateAvatarOrPhotoUI() {
+            const img = document.getElementById('child-photo-preview');
+            const avatar = document.getElementById('child-avatar-preview');
+            if (appState.photo) {
+                img.src = appState.photo;
+                img.classList.remove('hidden');
+                avatar.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                avatar.classList.remove('hidden');
+                avatar.textContent = appState.avatar || '👦';
+            }
+        }
+
+        // Render 8 Countries Grid
+        function renderCountriesGrid() {
+            const grid = document.getElementById('countries-grid');
+            grid.innerHTML = '';
+            COUNTRIES.forEach(c => {
+                const isStamped = appState.stamps[c.id] && appState.stamps[c.id].stamped;
+                const card = document.createElement('button');
+                card.onclick = () => openCountry(c.id);
+                card.className = `relative p-4 rounded-2xl border-2 text-center transition-all transform hover:-translate-y-1 active:scale-95 shadow-sm flex flex-col items-center justify-center gap-2 ${
+                    isStamped
+                        ? 'bg-green-50 border-green-400 hover:bg-green-100'
+                        : 'bg-white border-blue-100 hover:border-amber-400 hover:bg-amber-50/40'
+                }`;
+                card.innerHTML = `
+                    ${isStamped ? `<span class="absolute top-2 left-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">✓ مختوم</span>` : ''}
+                    <span class="text-5xl drop-shadow-sm">${c.flag}</span>
+                    <span class="font-cairo font-extrabold text-sm text-blue-950 leading-tight">${c.shortName}</span>
+                    <span class="text-[11px] font-bold ${isStamped ? 'text-green-700' : 'text-slate-400'}">${isStamped ? 'تمت الزيارة 🌟' : 'اضغط للزيارة'}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Progress UI Update
+        function updateProgressUI() {
+            const count = Object.values(appState.stamps).filter(s => s && s.stamped).length;
+            const percent = (count / COUNTRIES.length) * 100;
+
+            document.getElementById('header-stamp-count').textContent = count;
+            document.getElementById('header-progress-bar').style.width = percent + '%';
+            document.getElementById('profile-progress-text').textContent = `${count} من 8 دول`;
+            document.getElementById('profile-progress-bar').style.width = percent + '%';
+
+            const motivation = document.getElementById('progress-motivation');
+            if (count === 0) {
+                motivation.textContent = 'هيا نبدأ أول مغامرة! اختر دولة من القائمة بالأسفل 🚀';
+            } else if (count < 8) {
+                motivation.textContent = `أحسنت يا بطل! بقي لك ${8 - count} دول فقط للحصول على شهادة المسافر الصغير!`;
+            } else {
+                motivation.textContent = '🎉 مبروووك! لقد زرت جميع الدول الـ 8! اضغط على زر الشهادة لاستلامها!';
+            }
+        }
+
+        // Open Country Detail Page
+        function openCountry(countryId) {
+            currentCountryId = countryId;
+            const idx = COUNTRIES.findIndex(c => c.id === countryId);
+            const c = COUNTRIES[idx];
+
+            document.getElementById('country-header-bg').className = `p-6 sm:p-8 text-white relative ${c.colorClass}`;
+            document.getElementById('country-flag').textContent = c.flag;
+            document.getElementById('country-badge').textContent = `المحطة ${idx + 1} من 8`;
+            document.getElementById('country-name').textContent = c.name;
+            document.getElementById('country-capital').textContent = `العاصمة: ${c.capital}`;
+            document.getElementById('country-fact').textContent = c.fact;
+
+            // Landmarks
+            const landmarksEl = document.getElementById('country-landmarks');
+            landmarksEl.innerHTML = c.landmarks.map(l => `
+                <div class="bg-white border-2 border-slate-100 rounded-2xl p-3 text-center shadow-sm">
+                    <div class="text-4xl mb-1">${l.icon}</div>
+                    <h4 class="font-cairo font-extrabold text-blue-950 text-sm">${l.title}</h4>
+                    <p class="text-xs text-slate-500 mt-0.5">${l.desc}</p>
+                </div>
+            `).join('');
+
+            // Load existing stamp & participation
+            const saved = appState.stamps[c.id];
+            const stampOverlay = document.getElementById('country-stamp-overlay');
+            const sendBox = document.getElementById('send-actions-box');
+            const textInput = document.getElementById('participation-text');
+            tempDrawingDataUrl = saved && saved.drawing ? saved.drawing : '';
+
+            if (tempDrawingDataUrl) {
+                document.getElementById('drawing-preview-img').src = tempDrawingDataUrl;
+                document.getElementById('drawing-preview-container').classList.remove('hidden');
+            } else {
+                document.getElementById('drawing-preview-container').classList.add('hidden');
+            }
+
+            if (saved && saved.stamped) {
+                textInput.value = saved.text || '';
+                stampOverlay.style.color = c.stampColor;
+                document.getElementById('stamp-country-short').textContent = c.shortName;
+                document.getElementById('stamp-date').textContent = saved.date || getTodayDate();
+                stampOverlay.classList.remove('hidden', 'stamp-animated');
+                sendBox.classList.remove('hidden');
+            } else {
+                textInput.value = saved ? (saved.text || '') : '';
+                stampOverlay.classList.add('hidden');
+                sendBox.classList.add('hidden');
+            }
+
+            showView('country');
+            playClickSound();
+        }
+
+        function navigateCountry(direction) {
+            const idx = COUNTRIES.findIndex(c => c.id === currentCountryId);
+            const nextIdx = (idx + direction + COUNTRIES.length) % COUNTRIES.length;
+            openCountry(COUNTRIES[nextIdx].id);
+        }
+
+        // Drawing Upload
+        function handleDrawingUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempDrawingDataUrl = e.target.result;
+                document.getElementById('drawing-preview-img').src = tempDrawingDataUrl;
+                document.getElementById('drawing-preview-container').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearDrawing() {
+            tempDrawingDataUrl = '';
+            document.getElementById('drawing-preview-container').classList.add('hidden');
+            document.getElementById('drawing-upload').value = '';
+        }
+
+        // Stamp Action + Confetti + Sound
+        function stampCurrentCountry() {
+            const text = document.getElementById('participation-text').value.trim();
+            if (!text && !tempDrawingDataUrl) {
+                showToast('اكتب مشاركتك أو أرفق صورة رسمتك أولاً يا بطل! ✍️', '💡');
+                return;
+            }
+
+            const c = COUNTRIES.find(x => x.id === currentCountryId);
+            const today = getTodayDate();
+
+            appState.stamps[c.id] = {
+                stamped: true,
+                text: text,
+                drawing: tempDrawingDataUrl,
+                date: today
+            };
+            saveState();
+
+            // Animate Stamp
+            const stampOverlay = document.getElementById('country-stamp-overlay');
+            stampOverlay.style.color = c.stampColor;
+            document.getElementById('stamp-country-short').textContent = c.shortName;
+            document.getElementById('stamp-date').textContent = today;
+            stampOverlay.classList.remove('hidden', 'stamp-animated');
+            void stampOverlay.offsetWidth; // trigger reflow
+            stampOverlay.classList.add('stamp-animated');
+
+            document.getElementById('send-actions-box').classList.remove('hidden');
+            updateProgressUI();
+            playStampSound();
+						sendParticipationToSheet(currentCountry?.name || '', currentNote || '', currentImageDataUrl || '');
+
+            // Confetti Celebration
+            confetti({
+                particleCount: 90,
+                spread: 75,
+                origin: { y: 0.6 },
+                colors: ['#fbbf24', '#3b82f6', '#10b981', '#ec4899']
+            });
+
+            showToast(`أحسنت يا بطل! حصلت على ختم ${c.shortName} بنجاح!`, '🎉');
+        }
+
+        // Teacher Message Formatting
+        function buildShareMessage() {
+            const c = COUNTRIES.find(x => x.id === currentCountryId);
+            const s = appState.stamps[currentCountryId] || {};
+            const child = appState.childName.trim() || 'البطل الصغير';
+            return `السلام عليكم أستاذة حنان العنزي 🌷\nمشاركة من جواز السفر التفاعلي (صناع المستقبل حول العالم):\n\n👦 اسم المسافر: ${child}\n🌍 الدولة: ${c.name} ${c.flag}\n✍️ المشاركة: ${s.text || '(مرفق رسمة/صورة)'}\n\nشكراً لكِ على هذه الرحلة الممتعة! ✈️✨`;
+        }
+				async function sendToSheet(payload) {
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby4hlRLc7mVZtLU5QmXx8p2M6hFDzqoIRvW2Gl2Jq94E-6lEpmAFX63XlnpnLyfIlJf/exec";
+  await fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+}
+
+        async function sendViaWhatsApp() {await sendToSheet({
+  studentName: document.getElementById("studentName")?.value || "",
+  passportNo: document.getElementById("passportNo")?.value || "",
+  country: document.getElementById("country")?.value || "",
+  note: document.getElementById("note")?.value || ""
+});
+            const msg = encodeURIComponent(buildShareMessage());
+            const phone = (appState.teacherPhone || '').replace(/\D/g, '');
+            const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+            window.open(url, '_blank');
+        }
+
+        function copyParticipationMessage() {
+            const text = buildShareMessage();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('تم نسخ الرسالة الجاهزة! يمكنك لصقها وإرسالها للمعلمة.', '📋');
+        }
+
+        // Teacher Modal
+        function openTeacherModal() {
+            document.getElementById('teacher-phone-input').value = appState.teacherPhone || '';
+            const list = document.getElementById('teacher-submissions-list');
+            const stampedEntries = COUNTRIES.filter(c => appState.stamps[c.id] && appState.stamps[c.id].stamped);
+
+            document.getElementById('teacher-count-badge').textContent = `${stampedEntries.length} مشاركة`;
+
+            if (stampedEntries.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-400 py-6 font-medium">لا توجد مشاركات مسجلة على هذا الجهاز بعد.</p>`;
+            } else {
+                list.innerHTML = stampedEntries.map(c => {
+                    const s = appState.stamps[c.id];
+                    return `
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-start gap-3">
+                            <span class="text-3xl">${c.flag}</span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h5 class="font-cairo font-extrabold text-blue-900 text-sm">${c.name}</h5>
+                                    <span class="text-[11px] font-mono text-slate-400">${s.date}</span>
+                                </div>
+                                <p class="text-xs font-bold text-purple-700 mb-1">الطالب/ـة: ${appState.childName || 'غير محدد'}</p>
+                                <p class="text-sm text-slate-700">${s.text || 'تم إرفاق صورة/رسمة.'}</p>
+                                ${s.drawing ? `<img src="${s.drawing}" class="mt-2 h-20 rounded-xl border border-slate-300 shadow-sm">` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function saveTeacherPhone()const TEACHER_WEB_APP_URL = https://script.google.com/macros/s/AKfycbywOi4CVwdg0nsuB1UJpQ7sl5li5lEGVWTH0fVbdtolL_OMlaYxn9fl4xJP3mYk6hRp/exec';
+
+async function sendParticipationToSheet(countryName, noteText, imageDataUrl) {
+  if (!TEACHER_WEB_APP_URL || TEACHER_WEB_APP_URL.includes('حطي_هنا')) return;
+  try {
+    await fetch(TEACHER_WEB_APP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        studentName: appState.childName || '',
+        passportNo: appState.passportNo || '',
+        country: countryName || '',
+        note: noteText || '',
+        imageBase64: imageDataUrl || ''
+      })
+    });
+  } catch (e) {}
+} {
+            appState.teacherPhone = document.getElementById('teacher-phone-input').value.trim();
+            saveState();
+            showToast('تم حفظ رقم واتساب المعلمة بنجاح!', '✅');
+        }
+
+        // Certificate Modal
+        function openCertificateModal() {
+            const count = Object.values(appState.stamps).filter(s => s && s.stamped).length;
+            document.getElementById('cert-child-name').textContent = appState.childName.trim() || 'البطل الصغير';
+            document.getElementById('cert-stamp-count').textContent = count;
+            document.getElementById('cert-date').textContent = getTodayDate();
+
+            const certPhoto = document.getElementById('cert-photo');
+            const certAvatar = document.getElementById('cert-avatar');
+            if (appState.photo) {
+                certPhoto.src = appState.photo;
+                certPhoto.classList.remove('hidden');
+                certAvatar.classList.add('hidden');
+            } else {
+                certPhoto.classList.add('hidden');
+                certAvatar.classList.remove('hidden');
+                certAvatar.textContent = appState.avatar || '👦';
+            }
+
+            const stampsRow = document.getElementById('cert-stamps-row');
+            stampsRow.innerHTML = COUNTRIES.map(c => {
+                const stamped = appState.stamps[c.id] && appState.stamps[c.id].stamped;
+                return `<span class="text-3xl p-1.5 rounded-full border-2 ${stamped ? 'border-green-400 bg-green-50' : 'border-slate-200 opacity-30 grayscale'}" title="${c.name}">${c.flag}</span>`;
+            }).join('');
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            lucide.createIcons();
+
+            if (count === 8) {
+                confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Utilities
+        function getTodayDate() {
+            const d = new Date();
+            return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        let toastTimer;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // Cheerful Sound Effects using Tone.js
+        function playStampSound() {
+            try {
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "8n", now);
+                synth.triggerAttackRelease("E5", "8n", now + 0.1);
+                synth.triggerAttackRelease("G5", "4n", now + 0.2);
+            } catch (e) {}
+        }
+
+        function playClickSound() {
+            try {
+                const synth = new Tone.Synth().toDestination();
+                synth.triggerAttackRelease("G5", "32n");
+            } catch (e) {}
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
